@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102307-A8E6-BradshawConjecture20GeneralizedCollatzSquarefree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of natural numbers $a,b$ with $a\\equiv b\\pmod 2$, every positive integer $n$ satisfying $D(C_{a,b}(n))=C_{a,b}(D(n))$ is squarefree.",
+          "title": "Bradshaw’s Conjecture 20 on squarefree commutation solutions for generalized Collatz maps",
+          "value": "The conjecture asks whether commutation between the arithmetic derivative and the generalized Collatz map forces each prime divisor of a solution to occur with exponent one, uniformly in the two map parameters."
+        },
+        "zh": {
+          "statement": "对每一对满足 $a\\equiv b\\pmod 2$ 的自然数 $a,b$，任何满足 $D(C_{a,b}(n))=C_{a,b}(D(n))$ 的正整数 $n$ 都是无平方因子的。",
+          "title": "Bradshaw 猜想 20（广义 Collatz 映射的交换解是否均无平方因子）",
+          "value": "该猜想问的是，算术导数与广义 Collatz 映射在一个正整数处交换时，是否对所有同奇偶的参数都能迫使该整数的每个素因子恰出现一次。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zachary P. Bradshaw"
+        ],
+        "locator": "Section 5, Conjecture 20 and the definition of the generalized Collatz map, p. 16. See Section 2, p. 3, for the arithmetic derivative, and Section 3, Proposition 2, p. 5, for the positive-input convention.",
+        "path": "README.md",
+        "prior_credit": "Bradshaw posed Conjecture 20 after an exhaustive search through 10^7 for each of five positive parameter pairs. All reported solutions in those searches were squarefree.",
+        "revision": "da3335ff74c36165ec1384d7198330a2aae5ce6a",
+        "sha256": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661"
+      },
+      "state": "preparing",
+      "target_digest": "de836d681132106dc9c3a760a1a295115748adf9b7c87fa93bb36aa565cc4078"
+    }
+  }
 }
