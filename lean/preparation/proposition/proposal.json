@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D\\colon\\mathbb{N}\\to\\mathbb{N}$ be the arithmetic derivative. It satisfies $D(0)=D(1)=0$",
+      "id": "derivative-domain-zero-one",
+      "lean_fragment": "def bradshawIsArithmeticDerivative (D : ℕ → ℕ) : Prop :=\n  D 0 = 0 ∧ D 1 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D(p)=1$ for every prime $p$",
+      "id": "derivative-prime-rule",
+      "lean_fragment": "(∀ p, p.Prime → D p = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D(mn)=D(m)n+mD(n)$ for all $m,n\\in\\mathbb{N}$",
+      "id": "derivative-product-rule",
+      "lean_fragment": "∀ m n, D (m * n) = D m * n + m * D n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generalized Collatz map is $C_{a,b}(n)=\\begin{cases}(an+b)/2 & \\text{if }n\\text{ is odd},\\\\ n/2 & \\text{if }n\\text{ is even}.\\end{cases}$",
+      "id": "generalized-collatz-map",
+      "lean_fragment": "def bradshawCollatz (a b n : ℕ) : ℕ :=\n  if n % 2 = 1 then (a * n + b) / 2 else n / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of natural numbers $a,b$ with $a\\equiv b\\pmod 2$, every positive integer $n$ satisfying $D(C_{a,b}(n))=C_{a,b}(D(n))$ is squarefree.",
+      "id": "universal-commutation-implication",
+      "lean_fragment": "∀ D : ℕ → ℕ, bradshawIsArithmeticDerivative D → ∀ a b n : ℕ,\n    a % 2 = b % 2 → 1 ≤ n →\n      D (bradshawCollatz a b n) = bradshawCollatz a b (D n) → Squarefree n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer is squarefree if it is divisible by no square of a prime.",
+      "id": "squarefree-conclusion",
+      "lean_fragment": "Squarefree n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-da3335ff74c36165ec1384d7198330a2aae5ce6a",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the arithmetic derivative by its defining axioms, uses the generalized accelerated Collatz map and asks whether commutation at a positive integer forces squarefreeness. A fixed TrureTuring declaration refutes the claim.",
+      "credit": "Zachary P. Bradshaw, Journal of Integer Sequences 28 (2025), Article 25.1.8, Section 5, Conjecture 20, p. 16. The subsequent Lean refutation is credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Bradshaw’s finite searches in Section 5 found squarefree commutation solutions for several generalized Collatz maps. Conjecture 20 asks whether this pattern holds for all parameters of equal parity.",
+      "statement": "For every pair of natural numbers $a,b$ with $a\\equiv b\\pmod 2$, every positive integer $n$ satisfying $D(C_{a,b}(n))=C_{a,b}(D(n))$ is squarefree.",
+      "title": "Bradshaw’s Conjecture 20 on squarefree commutation solutions for generalized Collatz maps"
+    },
+    "zh": {
+      "contribution": "冻结目标通过定义性公理刻画算术导数，使用原文的加速广义 Collatz 映射，询问任一满足交换等式的正整数是否无平方因子。固定的 TrureTuring 声明给出否证。",
+      "credit": "原猜想由 Zachary P. Bradshaw 提出，见 Journal of Integer Sequences 28 (2025), Article 25.1.8 第 5 节第 16 页猜想 20。后续 Lean 否证归功于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TrureTuring。",
+      "motivation": "Bradshaw 在第 5 节对若干广义 Collatz 映射作有限搜索，发现报告的交换解均无平方因子。猜想 20 问这种现象是否对所有同奇偶参数成立。",
+      "statement": "对每一对满足 $a\\equiv b\\pmod 2$ 的自然数 $a,b$，任何满足 $D(C_{a,b}(n))=C_{a,b}(D(n))$ 的正整数 $n$ 都是无平方因子的。",
+      "title": "Bradshaw 猜想 20（广义 Collatz 映射的交换解是否均无平方因子）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102307-A8E6-BradshawConjecture20GeneralizedCollatzSquarefree",
+  "review_scope": {
+    "boundary_cases": "Zero is part of both function domains, while the positive-input condition excludes it as the tested commutation input. One and same-parity even parameter pairs are covered.",
+    "correspondence": {
+      "conclusion": "The universal implication concludes Squarefree n, exactly the squarefreeness of each commutation input asserted in Conjecture 20.",
+      "correspondence": "The two decoded language statements, frozen README and Target.lean agree on D, the generalized map, parameter parity, positivity and the direction of the squarefree implication.",
+      "definitions": "Section 2, p. 3, defines D with its two base values, prime normalization and product rule. Section 5, p. 16, defines the two accelerated branches. The local target contains both definitions.",
+      "hypotheses": "The target takes D on naturals with its defining predicate, all natural parameters a,b of equal parity, and all positive natural inputs n satisfying commutation.",
+      "reviewer": "site-review-I7QSSgOAdEalpJNUQkgjoDe31ZhZ0yj5R77y-AOQ8k0",
+      "scope": "Section 5 naturally continues the positive-input convention of the abstract and Proposition 2 on p. 5. Its searches exclude zero, as zero solves the commutation equation for all parameters. Natural same-parity parameters give maps on the natural domain of D. The fixed counterexample has positive parameters and positive input, so it also refutes the broader reading allowing zero. Conjecture 19 is a separate specialization.",
+      "source_statement": "The published journal version, Section 5, p. 16, Conjecture 20 asks that solutions to the generalized commutation problem be squarefree for every same-parity parameter pair."
+    },
+    "dependencies": "The target imports Mathlib.Data.Nat.Squarefree and defines its own derivative predicate and Collatz map. Its assertion uses the defining axioms. The optional disproof invokes a fixed upstream theorem.",
+    "domains": "D and bradshawCollatz return naturals. All D,a,b,n are explicitly bound. The commutation input is positive while D n may be zero. Same parity makes both branch divisions exact.",
+    "nonvacuity": "The derivative exists by the factorization construction in the pinned declaration. Bradshaw reports positive solutions, and the pinned refutation exhibits an admissible solution at (17,7,125).",
+    "preparer": "site-publication-da3335ff74c36165ec1384d7198330a2aae5ce6a",
+    "reviewer": "site-review-I7QSSgOAdEalpJNUQkgjoDe31ZhZ0yj5R77y-AOQ8k0",
+    "source_sha256": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661",
+    "target_digest": "de836d681132106dc9c3a760a1a295115748adf9b7c87fa93bb36aa565cc4078"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zachary P. Bradshaw"
+    ],
+    "locator": "Section 5, Conjecture 20 and the definition of the generalized Collatz map, p. 16. See Section 2, p. 3, for the arithmetic derivative, and Section 3, Proposition 2, p. 5, for the positive-input convention.",
+    "path": "README.md",
+    "prior_credit": "Bradshaw posed Conjecture 20 after an exhaustive search through 10^7 for each of five positive parameter pairs. All reported solutions in those searches were squarefree.",
+    "revision": "da3335ff74c36165ec1384d7198330a2aae5ce6a",
+    "sha256": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661"
+  },
+  "source_digest": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661",
+  "sources": {
+    "README.md": {
+      "sha256": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Squarefree\n\ndef bradshawIsArithmeticDerivative (D : ℕ → ℕ) : Prop :=\n  D 0 = 0 ∧ D 1 = 0 ∧ (∀ p, p.Prime → D p = 1) ∧\n    ∀ m n, D (m * n) = D m * n + m * D n\n\ndef bradshawCollatz (a b n : ℕ) : ℕ :=\n  if n % 2 = 1 then (a * n + b) / 2 else n / 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ D : ℕ → ℕ, bradshawIsArithmeticDerivative D → ∀ a b n : ℕ,\n    a % 2 = b % 2 → 1 ≤ n →\n      D (bradshawCollatz a b n) = bradshawCollatz a b (D n) → Squarefree n\n",
+    "state": "preparing",
+    "target_digest": "de836d681132106dc9c3a760a1a295115748adf9b7c87fa93bb36aa565cc4078"
+  },
+  "target_id": "proposition"
+}

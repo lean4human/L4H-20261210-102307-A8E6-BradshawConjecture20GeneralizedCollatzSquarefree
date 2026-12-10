@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero belongs to the function domain even though the commutation input is positive. The value at one is explicitly required.",
+      "clause": "derivative-domain-zero-one",
+      "conclusion": "The base values constrain the admissible derivative before the universal implication concludes squarefreeness.",
+      "definitions": "Section 2, p. 3, defines D from naturals to naturals and gives both zero and one derivative zero. The first two conjuncts reproduce this.",
+      "dependencies": "Natural-number equality and conjunction express the two base values in the local derivative predicate.",
+      "hypotheses": "The two equalities are simultaneous defining requirements on the same D and are part of the premise of the conjecture.",
+      "nonvacuity": "Equation (2) describes the derivative by prime factorization. The pinned upstream declaration constructs a function meeting these base values and the remaining requirements.",
+      "quantifiers": "The target universally binds D as a function on all naturals with the derivative predicate as its premise.",
+      "scope_and_credit": "Bradshaw defines these values in Section 2, p. 3, and uses that derivative in his generalized commutation conjecture at p. 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule includes prime two. Zero and one are covered by the separate base-value conjuncts.",
+      "clause": "derivative-prime-rule",
+      "conclusion": "The equality requires derivative one at every prime and serves as part of the overall derivative hypothesis.",
+      "definitions": "Section 2 says D(p) = 1 for all primes p. Nat.Prime is the standard prime-number predicate in this domain.",
+      "dependencies": "Mathlib Nat.Prime is the prime predicate on natural numbers. The local derivative predicate contains this quantified implication explicitly.",
+      "hypotheses": "The antecedent p.Prime restricts the required derivative value one to prime inputs.",
+      "nonvacuity": "The paper gives a prime-factorization formula for D, and the pinned declaration constructs an admissible derivative with the required prime values.",
+      "quantifiers": "Every natural prime p is bound by the internal universal quantifier, with the same D used at each prime.",
+      "scope_and_credit": "Bradshaw gives this normalization in Section 2, p. 3, as a defining property of the arithmetic derivative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule permits products involving zero or one and is consistent with the two explicit base values.",
+      "clause": "derivative-product-rule",
+      "conclusion": "The required equality of natural numbers reproduces the product rule appearing in the premise of the overall claim.",
+      "definitions": "The products D(m)n and mD(n), their sum, and the derivative of mn reproduce equation (1) on p. 3.",
+      "dependencies": "Natural-number multiplication, addition and equality are sufficient to express the identity in the target.",
+      "hypotheses": "The product identity applies to all m,n, including inputs with common factors, composite inputs and zero.",
+      "nonvacuity": "Equation (2) and the admissible derivative constructed in the pinned declaration witness consistency of the full predicate.",
+      "quantifiers": "Both m and n range independently over all natural numbers inside the derivative predicate.",
+      "scope_and_credit": "This is Bradshaw’s equation (1), Section 2, p. 3, which defines the derivative used in Conjecture 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map is total on naturals, including zero as input or output. The positive-input condition applies to the tested n, and D n may be zero.",
+      "clause": "generalized-collatz-map",
+      "conclusion": "The definition returns the paper’s specified quotient in either branch, and preserves both compositions in the conjecture.",
+      "definitions": "The piecewise map on p. 16 is (an+b)/2 for odd n and n/2 for even n. Lean tests n % 2 = 1 to select its odd branch.",
+      "dependencies": "Natural remainder and division express the two branches. Under equal parity the numerators are even and both divisions are exact.",
+      "hypotheses": "The enclosing conjecture requires a % 2 = b % 2, making the odd-branch numerator even. The even branch has even numerator by its parity test.",
+      "nonvacuity": "Same-parity pairs exist, including the five positive odd pairs listed on p. 16. The pinned declaration uses the positive odd pair (17,7).",
+      "quantifiers": "The definition takes arbitrary natural a,b,n. The enclosing conjecture selects same-parity parameters and evaluates the map at n and D n.",
+      "scope_and_credit": "The map is Bradshaw’s generalized accelerated Collatz function on p. 16. At (3,1) it specializes to the accelerated map on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All natural same-parity pairs are included, including even pairs. The intended positive commutation input is enforced by 1 ≤ n, while the two functions have natural domains.",
+      "clause": "universal-commutation-implication",
+      "conclusion": "The commutation equation is the antecedent and Squarefree n the conclusion. The target states Conjecture 20 in its original affirmative direction.",
+      "definitions": "The derivative is determined by its defining axioms on p. 3. The two branches of bradshawCollatz on p. 16 define the generalized map.",
+      "dependencies": "The target uses the two local definitions, Nat arithmetic, equality and Mathlib Squarefree to express the complete implication.",
+      "hypotheses": "The parameters are natural numbers of equal parity. The positive-input convention follows from the abstract, Proposition 2 on p. 5 and searches excluding zero on p. 16.",
+      "nonvacuity": "The source reports positive commutation solutions for three tested pairs. The pinned result also supplies an admissible derivative and a positive counterexample.",
+      "quantifiers": "For every arithmetic derivative D and every natural a,b,n, the implications demand equal parameter parity, positive n and commutation at n before squarefreeness.",
+      "scope_and_credit": "Section 5, Conjecture 20, p. 16, is Zachary P. Bradshaw’s open conjecture in the journal version. TrureTuring later refutes it. Conjecture 19 concerns the standard map alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permitted input one is squarefree. The predicate covers larger naturals as well, with zero eliminated by the input condition.",
+      "clause": "squarefree-conclusion",
+      "conclusion": "The conclusion Squarefree n states that no prime square divides n, including positive inputs with any number of distinct prime factors.",
+      "definitions": "For positive natural numbers, Mathlib Squarefree is equivalent to the absence of any squared prime divisor, as described in the frozen manuscript.",
+      "dependencies": "Mathlib.Data.Nat.Squarefree supplies Squarefree for natural numbers and its relation to prime square divisibility.",
+      "hypotheses": "The derivative, parity, positivity and commutation premises suffice. They allow any integer factorization of the positive input.",
+      "nonvacuity": "The reported solutions have distinct prime factors, while the pinned witness 125 has a repeated prime factor and supplies a failure of the conclusion.",
+      "quantifiers": "Squarefree is applied to every admissible positive input n that satisfies the stated commutation equality.",
+      "scope_and_credit": "Bradshaw asks for squarefreeness in Conjecture 20, p. 16, after the finite searches for generalized-map commutation solutions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f5217c54ba7c65a2dbdf03bc8cb923237aff3d1ce69f7a7248f2aa7c8d7c17e",
+  "repository": "lean4human/L4H-20261210-102307-A8E6-BradshawConjecture20GeneralizedCollatzSquarefree",
+  "reviewer_operation": "site-review-I7QSSgOAdEalpJNUQkgjoDe31ZhZ0yj5R77y-AOQ8k0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently compared the journal article’s Section 2 definition and equation (1) on p. 3, the abstract and positive-input convention in Proposition 2 on p. 5, and the generalized map, finite searches and full Conjecture 20 on p. 16 with the literal frozen README and Target.lean. The clauses account for every derivative axiom, parameter quantifier, parity condition, positive-input restriction, map branch, commutation equation and squarefree conclusion. Conjectures 15–19 and the questions on pp. 2, 8 and 11 have distinct scopes. The generalized statement retains the universal parameter range and allows all positive commutation inputs. The archived counterexample uses positive odd parameters and positive input, and so addresses that intended scope. The original conjecture is credited to Bradshaw and the fixed subsequent Lean refutation to TrureTuring.",
+  "source_digest": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661",
+  "target_id": "proposition"
+}
