@@ -24,6 +24,30 @@
           "value": "该猜想问的是，算术导数与广义 Collatz 映射在一个正整数处交换时，是否对所有同奇偶的参数都能迫使该整数的每个素因子恰出现一次。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is part of both function domains, while the positive-input condition excludes it as the tested commutation input. One and same-parity even parameter pairs are covered.",
+        "correspondence": {
+          "conclusion": "The universal implication concludes Squarefree n, exactly the squarefreeness of each commutation input asserted in Conjecture 20.",
+          "correspondence": "The two decoded language statements, frozen README and Target.lean agree on D, the generalized map, parameter parity, positivity and the direction of the squarefree implication.",
+          "definitions": "Section 2, p. 3, defines D with its two base values, prime normalization and product rule. Section 5, p. 16, defines the two accelerated branches. The local target contains both definitions.",
+          "hypotheses": "The target takes D on naturals with its defining predicate, all natural parameters a,b of equal parity, and all positive natural inputs n satisfying commutation.",
+          "reviewer": "site-review-I7QSSgOAdEalpJNUQkgjoDe31ZhZ0yj5R77y-AOQ8k0",
+          "scope": "Section 5 naturally continues the positive-input convention of the abstract and Proposition 2 on p. 5. Its searches exclude zero, as zero solves the commutation equation for all parameters. Natural same-parity parameters give maps on the natural domain of D. The fixed counterexample has positive parameters and positive input, so it also refutes the broader reading allowing zero. Conjecture 19 is a separate specialization.",
+          "source_statement": "The published journal version, Section 5, p. 16, Conjecture 20 asks that solutions to the generalized commutation problem be squarefree for every same-parity parameter pair."
+        },
+        "dependencies": "The target imports Mathlib.Data.Nat.Squarefree and defines its own derivative predicate and Collatz map. Its assertion uses the defining axioms. The optional disproof invokes a fixed upstream theorem.",
+        "domains": "D and bradshawCollatz return naturals. All D,a,b,n are explicitly bound. The commutation input is positive while D n may be zero. Same parity makes both branch divisions exact.",
+        "evidence": {
+          "audit_sha256": "799374ac6bc61c069dcaeb7281ca05a5769b1e44eb15ac12284bb8adcce4ea03",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f5217c54ba7c65a2dbdf03bc8cb923237aff3d1ce69f7a7248f2aa7c8d7c17e"
+        },
+        "nonvacuity": "The derivative exists by the factorization construction in the pinned declaration. Bradshaw reports positive solutions, and the pinned refutation exhibits an admissible solution at (17,7,125).",
+        "preparer": "site-publication-da3335ff74c36165ec1384d7198330a2aae5ce6a",
+        "reviewer": "site-review-I7QSSgOAdEalpJNUQkgjoDe31ZhZ0yj5R77y-AOQ8k0",
+        "source_sha256": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661",
+        "target_digest": "de836d681132106dc9c3a760a1a295115748adf9b7c87fa93bb36aa565cc4078"
+      },
       "source": {
         "authors": [
           "Zachary P. Bradshaw"
@@ -34,7 +58,7 @@
         "revision": "da3335ff74c36165ec1384d7198330a2aae5ce6a",
         "sha256": "dbe65bb1e5abbf8cdd0afea868d1db50387cd0ccaa0b9b3131159612d779d661"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de836d681132106dc9c3a760a1a295115748adf9b7c87fa93bb36aa565cc4078"
     }
   }
